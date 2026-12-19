@@ -1,0 +1,66 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "kagenteval"
+version = "0.1.0"
+description = "Korean evaluation harness for LLM judge reliability"
+requires-python = ">=3.12"
+license = { text = "Proprietary" }
+authors = [{ name = "S1 K-AgentEval" }]
+dependencies = [
+  "httpx",
+  "pydantic>=2",
+  "pyyaml",
+  "numpy",
+  "scipy",
+  "statsmodels",
+  "scikit-learn",
+  "datasets",
+  "opentelemetry-api",
+  "opentelemetry-sdk",
+  "opentelemetry-exporter-otlp-proto-http",
+]
+
+[project.optional-dependencies]
+bench = ["lm-eval[api]==0.4.13"]
+geval = ["deepeval==4.2.8"]
+dev = ["pytest", "ruff", "mypy", "types-PyYAML"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/kagenteval"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+  "live: marks tests that call real external APIs (excluded from default run)",
+]
+addopts = "-m 'not live'"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["docs", "HANDOFF.md"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.mypy]
+python_version = "3.12"
+disallow_untyped_defs = true
+warn_unused_ignores = true
+warn_return_any = true
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = [
+  "httpx",
+  "datasets",
+  "opentelemetry.*",
+  "lm_eval",
+  "lm_eval.*",
+  "deepeval",
+  "deepeval.*",
+]
+ignore_missing_imports = true

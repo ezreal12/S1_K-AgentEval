@@ -1,0 +1,12 @@
+.omo/
+.orca-pod/
+.claude/settings.local.json
+runs/
+undefined/
+.venv/
+__pycache__/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+*.egg-info/
+dist/
